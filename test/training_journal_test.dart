@@ -46,8 +46,8 @@ void main() {
     expect(find.textContaining('2 sets × 8 reps · 20 kg'), findsOneWidget);
 
     final preferences = await SharedPreferences.getInstance();
-    final saved = jsonDecode(
-        preferences.getString('nutriplan_workspace_v1')!) as Map<String, dynamic>;
+    final saved = jsonDecode(preferences.getString('nutriplan_workspace_v1')!)
+        as Map<String, dynamic>;
     final entries = saved['sets'] as List<dynamic>;
     expect(entries.single['exercise'], 'Test squat');
     expect(entries.single['sets'], 2);
@@ -68,8 +68,9 @@ void main() {
     await tester.tap(find.byTooltip('Delete training entry'));
     await tester.pumpAndSettle();
     expect(find.text('No training entries yet.'), findsOneWidget);
-    final afterDelete = jsonDecode(
-        preferences.getString('nutriplan_workspace_v1')!) as Map<String, dynamic>;
+    final afterDelete =
+        jsonDecode(preferences.getString('nutriplan_workspace_v1')!)
+            as Map<String, dynamic>;
     expect(afterDelete['sets'], isEmpty);
   });
 }
