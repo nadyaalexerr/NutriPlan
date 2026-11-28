@@ -1,0 +1,151 @@
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+import 'measurement_card_model.dart';
+export 'measurement_card_model.dart';
+
+class MeasurementCardWidget extends StatefulWidget {
+  const MeasurementCardWidget({
+    super.key,
+    String? label,
+    String? value,
+    String? unit,
+  })  : this.label = label ?? 'Waist',
+        this.value = value ?? '68.5',
+        this.unit = unit ?? 'cm';
+
+  final String label;
+  final String value;
+  final String unit;
+
+  @override
+  State<MeasurementCardWidget> createState() => _MeasurementCardWidgetState();
+}
+
+class _MeasurementCardWidgetState extends State<MeasurementCardWidget> {
+  late MeasurementCardModel _model;
+
+  @override
+  void setState(VoidCallback callback) {
+    super.setState(callback);
+    _model.onUpdate();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _model = createModel(context, () => MeasurementCardModel());
+  }
+
+  @override
+  void dispose() {
+    _model.maybeDispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: FlutterFlowTheme.of(context).secondaryBackground,
+        borderRadius: BorderRadius.circular(16),
+        shape: BoxShape.rectangle,
+        border: Border.all(
+          color: FlutterFlowTheme.of(context).alternate,
+          width: 1,
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(16),
+        child: Container(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                valueOrDefault<String>(
+                  widget!.label,
+                  'Waist',
+                ),
+                style: FlutterFlowTheme.of(context).labelSmall.override(
+                      font: GoogleFonts.plusJakartaSans(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).labelSmall.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).labelSmall.fontStyle,
+                      ),
+                      color: FlutterFlowTheme.of(context).secondaryText,
+                      letterSpacing: 0.0,
+                      fontWeight:
+                          FlutterFlowTheme.of(context).labelSmall.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).labelSmall.fontStyle,
+                      lineHeight: 1.3,
+                    ),
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    valueOrDefault<String>(
+                      widget!.value,
+                      '68.5',
+                    ),
+                    style: FlutterFlowTheme.of(context).titleMedium.override(
+                          font: GoogleFonts.outfit(
+                            fontWeight: FontWeight.bold,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
+                          color: FlutterFlowTheme.of(context).primaryText,
+                          letterSpacing: 0.0,
+                          fontWeight: FontWeight.bold,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .titleMedium
+                              .fontStyle,
+                          lineHeight: 1.5,
+                        ),
+                  ),
+                  Text(
+                    valueOrDefault<String>(
+                      widget!.unit,
+                      'cm',
+                    ),
+                    style: FlutterFlowTheme.of(context).labelSmall.override(
+                          font: GoogleFonts.plusJakartaSans(
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .labelSmall
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .labelSmall
+                                .fontStyle,
+                          ),
+                          color: FlutterFlowTheme.of(context).secondaryText,
+                          letterSpacing: 0.0,
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .labelSmall
+                              .fontWeight,
+                          fontStyle:
+                              FlutterFlowTheme.of(context).labelSmall.fontStyle,
+                          lineHeight: 1.3,
+                        ),
+                  ),
+                ].divide(SizedBox(width: 4)),
+              ),
+            ].divide(SizedBox(height: 4)),
+          ),
+        ),
+      ),
+    );
+  }
+}

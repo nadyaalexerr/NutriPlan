@@ -1,0 +1,30 @@
+# Flutter and Dart generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+functions/node_modules/
+functions/lib/
+
+# Secrets and machine-specific Firebase configuration
+.env
+.env.*
+!.env.example
+firebase_options.dart
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*.jks
+*.keystore
+
+# Local platform configuration
+android/local.properties
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
