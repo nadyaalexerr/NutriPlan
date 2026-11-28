@@ -1,4 +1,10 @@
-# NutriPlan — recovered workspace
+# NutriPlan
+
+**Your personalized nutrition and fitness companion.**
+
+NutriPlan brings everyday meal planning, food nutrition lookup, workout logging, and personal progress into one app. The long-term aim is to make nutrition and fitness more personal, practical, and understandable.
+
+This repository contains the working Flutter shell and the recovered FlutterFlow source snippets. The shell is usable for local demos; the recovered FlutterFlow screens still need their missing generated export files before they can run as the original app.
 
 This workspace contains recovered FlutterFlow source snippets and a standalone Flutter shell in `lib/main.dart`. Standard Android, iOS and Web platform scaffolds have been generated with Flutter 3.50.1.
 
