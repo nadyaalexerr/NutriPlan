@@ -33,6 +33,14 @@ flutter test test/training_journal_test.dart
 
 GitHub Actions is configured in `.github/workflows/qa.yml` to run on every push and pull request, nightly, or manually. It checks Dart formatting, runs Flutter analysis and all Flutter tests, builds the Web app, and compiles the Firebase Functions TypeScript. Weekly Dependabot updates are enabled for Flutter packages, Functions packages, and GitHub Actions; their pull requests go through the same QA checks.
 
+For checks before local commits, enable the Git hook once from the project root:
+
+```sh
+bash scripts/install-git-hooks.sh
+```
+
+The pre-commit hook checks formatting, Flutter analysis, all Flutter tests, and Functions compilation. It does not run the longer Web release build; GitHub Actions runs that after push.
+
 The workflow reports failures but does not silently rewrite or merge code. After a failure, review the failing job and use its log to fix the issue before merging. Fully automatic AI repairs would need a separately configured model credential and guarded pull-request flow; those are not enabled.
 
 Native builds are currently blocked by the machine setup: `xcodebuild` only finds Command Line Tools, not full Xcode, and no Java runtime or Android SDK is configured. Install full Xcode and select it with `xcode-select`, then install an Android SDK and JDK (for example through Android Studio) before building those targets. Keep the existing `lib/` source intact when regenerating platform metadata.

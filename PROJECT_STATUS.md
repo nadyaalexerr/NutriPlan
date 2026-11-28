@@ -97,3 +97,12 @@ Obtain the complete FlutterFlow export, including generated `backend/`, `auth/`,
 - **FIXED:** Unexpected name-search errors now identify Open Food Facts as the unavailable service and retain the manual-entry option. The request already had a 15-second timeout; no timeout change was needed.
 - **TESTED:** Added mocked HTTP tests for barcode nutrition mapping, name-search result filtering and product nutrition retrieval, missing nutrition values staying unknown, and invalid barcodes being rejected without a request.
 - **CHECKS:** All five widget/service test files pass. `flutter build web` succeeds. `flutter analyze` reports no errors, but exits with one info-level notice because this Flutter SDK deprecates `package:flutter/material.dart` in favor of the not-yet-added `material_ui` package.
+
+## Continuous QA (2026-11-29)
+
+- **ADDED:** `.github/workflows/qa.yml` runs on every push and pull request, nightly, and on manual dispatch. It checks formatting, analyzes Flutter/Dart code, runs all Flutter tests, builds Web release, and compiles Firebase Functions.
+- **ADDED:** Dependabot checks Flutter, Functions npm, and GitHub Actions dependencies weekly; generated pull requests run the same CI checks.
+- **ADDED:** `.githooks/pre-commit` plus `scripts/install-git-hooks.sh` can run format, analysis, Flutter tests, and Functions compilation before a local commit. The hook path could not be enabled in this sandbox because Git config writes are restricted; run `bash scripts/install-git-hooks.sh` from the project root in a local terminal if desired.
+- **VERIFIED:** Local formatting, Flutter analysis (one non-fatal info notice), all five tests, Web release build, and Functions TypeScript compilation succeeded.
+- **PUBLISHING:** The current local Git checkout has no configured GitHub remote, so the workflow and hook are committed locally but not yet confirmed on GitHub. No GitHub Actions run has been observed yet.
+- **LIMIT:** CI detects and reports failures; it does not automatically rewrite code. AI-generated repair PRs need an AI API credential and write permissions that are not configured.
